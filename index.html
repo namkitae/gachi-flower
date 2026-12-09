@@ -336,7 +336,7 @@ svg{flex:none}
 </style>
 <section class="list" id="list" hidden><div class="wrap">
   <div class="crumb"><a href="#" data-home>홈</a><span aria-hidden="true">›</span><span id="lCrumb"></span></div>
-  <div class="lh"><div><h1 id="lTitle"></h1><p id="lSub"></p></div><a class="more" id="lFb" href="#" target="_blank" rel="noopener">flowerbiz에서 보기 ↗</a></div>
+  <div class="lh"><div><h1 id="lTitle"></h1><p id="lSub"></p></div></div>
   <div class="subc" id="subc"></div>
   <div class="lbar"><span>총 <b id="lCount">0</b>개 상품</span><label><span class="sr">정렬</span><select id="lSort"><option value="rec">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="sale">할인율순</option></select></label></div>
   <div class="grid" id="lGrid"></div>
@@ -371,7 +371,7 @@ svg{flex:none}
 @media(max-width:760px){.fin{grid-template-columns:1fr}.ft{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
 </style>
 <footer class="ft" id="foot">
-  <div class="flinks"><div class="wrap"><a href="#guide">주문방법</a><a href="#helper">경조사어 도우미</a><a href="#" data-install>바탕화면에 설치</a><a href="https://shop4.flowerbiz.co.kr/gb/home?agencyid=sky2003x" target="_blank" rel="noopener">제휴 쇼핑몰(flowerbiz)</a><a href="https://leadgeny.kr/lpo.php?seq=4d7a6b7a4d6a4d33" target="_blank" rel="noopener">꽃 쇼핑몰 분양 안내</a></div></div>
+  <div class="flinks"><div class="wrap"><a href="#guide">주문방법</a><a href="#helper">경조사어 도우미</a><a href="#" data-install>바탕화면에 설치</a><a href="https://leadgeny.kr/lpo.php?seq=4d7a6b7a4d6a4d33" target="_blank" rel="noopener">꽃 쇼핑몰 분양 안내</a></div></div>
   <div class="wrap fin">
     <div class="fcs"><h3>고객센터 · 전화주문</h3><a href="tel:07077051310"><b>070-7705-1310</b></a><span>전화주문 365일 오전 8시~밤 10시</span></div>
     <div class="fco"><h3>운영 안내</h3>
@@ -570,7 +570,7 @@ const home=$('home'),lv=$('list');let lState=null;
 const SYN={'화환':['celeb','condo'],'축하':['celeb'],'근조':['condo'],'장례':['condo'],'조화':['condo'],'개업':['celeb','plant','western'],'승진':['orchid'],'난':['orchid','western'],'호접':['western'],'화분':['plant'],'관엽':['plant'],'꽃다발':['bouquet'],'바구니':['basket'],'과일':['fruit'],'분재':['bonsai'],'생일':['basket','bouquet']};
 function searchItems(q){const t=q.replace(/\s+/g,'').toLowerCase();if(!t)return[];const cats=Object.entries(SYN).filter(([k])=>t.includes(k)).flatMap(([,v])=>v);return ALL.filter(p=>p.name.replace(/\s+/g,'').toLowerCase().includes(t)||p.code.toLowerCase().includes(t)||byKey[p.cat].name.includes(q.trim())||cats.includes(p.cat))}
 function renderList(){const s=$('lSort').value;let a=[...lState.items];if(s==='low')a.sort((x,y)=>x.price-y.price);if(s==='high')a.sort((x,y)=>y.price-x.price);if(s==='sale')a.sort((x,y)=>off(y)-off(x));$('lCount').textContent=a.length;$('lGrid').innerHTML=a.length?a.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><b>"${esc(lState.title)}" 검색 결과가 없어요</b>다른 검색어로 찾아보시거나 <a href="tel:07077051310" style="color:var(--red);font-weight:700">070-7705-1310</a>으로 전화 주세요.</div>`}
-function showList(st){lState=st;home.hidden=true;lv.hidden=false;$('lTitle').textContent=st.title;$('lCrumb').textContent=st.crumb;$('lSub').textContent=st.sub;$('lFb').href=st.fb;$('lSort').value='rec';
+function showList(st){lState=st;home.hidden=true;lv.hidden=false;$('lTitle').textContent=st.title;$('lCrumb').textContent=st.crumb;$('lSub').textContent=st.sub;$('lSort').value='rec';
  $('subc').innerHTML=st.subc||'';document.querySelectorAll('#gnb a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===st.key));renderList();scrollTo({top:0})}
 function showHome(){home.hidden=false;lv.hidden=true;document.querySelectorAll('#gnb a').forEach(a=>a.removeAttribute('aria-current'))}
 $('lSort').onchange=renderList;
